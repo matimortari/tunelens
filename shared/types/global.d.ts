@@ -23,6 +23,7 @@ interface PlaylistTrack {
   artists: string[]
   durationMs: number
   externalUrl: string | null
+  image: string | null
 }
 
 interface DialogPayloads {

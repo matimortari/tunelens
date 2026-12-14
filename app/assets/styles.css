@@ -137,7 +137,7 @@ html.dark {
   }
 
   /* Form elements */
-  input,
+  input:not([type="checkbox"], [type="radio"]),
   textarea,
   select {
     appearance: none;
@@ -151,6 +151,12 @@ html.dark {
     line-height: 1.25rem;
     width: 100%;
     transition: all var(--transition);
+  }
+  input:is([type="checkbox"], [type="radio"]) {
+    accent-color: var(--primary);
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
   }
   input::placeholder {
     color: var(--muted-foreground);

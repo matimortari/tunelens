@@ -13,6 +13,9 @@
           <button type="button" class="btn" :class="viewMode === 'raw' ? 'btn-primary' : ''" @click="viewMode = 'raw'">
             Raw
           </button>
+          <button type="button" class="btn" :class="viewMode === 'cover' ? 'btn-primary' : ''" @click="viewMode = 'cover'">
+            Cover
+          </button>
         </div>
 
         <button v-if="viewMode === 'raw' && playlistStore.rawTracklist" type="button" class="btn-ghost" @click="handleCopy">
@@ -28,11 +31,23 @@
       <Empty v-else-if="playlistStore.tracks.length === 0" message="This playlist has no tracks." icon-name="ph:music-notes-bold" />
 
       <ul v-else-if="viewMode === 'list'" class="card scroll-area max-h-[55vh] space-y-2 overflow-y-auto p-2">
-        <li v-for="(track, index) in playlistStore.tracks" :key="track.id + index" class="flex flex-col rounded-lg p-2">
-          <span class="text-sm font-semibold">{{ index + 1 }}. {{ track.name }}</span>
-          <span class="text-caption text-xs!">{{ track.artists.join(", ") || "Unknown Artist" }}</span>
+        <li v-for="(track, index) in playlistStore.tracks" :key="track.id + index" class="flex items-center gap-3 rounded-lg p-2">
+          <img
+            v-if="track.image" :src="track.image"
+            :alt="`Cover art for ${track.name}`" loading="lazy"
+            class="size-10 shrink-0 rounded-md object-cover"
+          >
+          <div v-else class="flex size-10 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
+            <icon name="ph:music-note-bold" size="18" />
+          </div>
+          <div class="flex min-w-0 flex-col">
+            <span class="truncate text-sm font-semibold">{{ index + 1 }}. {{ track.name }}</span>
+            <span class="text-caption truncate text-xs!">{{ track.artists.join(", ") || "Unknown Artist" }}</span>
+          </div>
         </li>
       </ul>
+
+      <PlaylistsCoverSuggestion v-else-if="viewMode === 'cover'" :name="title" :tracks="playlistStore.tracks" />
 
       <textarea v-else class="scroll-area h-[55vh] w-full resize-none font-mono text-xs" :value="playlistStore.rawTracklist" readonly />
     </div>
@@ -43,7 +58,7 @@
 const { dialog, toast } = useUI()
 const playlistStore = usePlaylistStore()
 
-const viewMode = ref<"list" | "raw">("list")
+const viewMode = ref<"list" | "raw" | "cover">("list")
 const copied = ref(false)
 
 const playlist = computed(() => dialog.data("tracklist"))

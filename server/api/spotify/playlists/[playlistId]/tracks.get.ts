@@ -46,6 +46,7 @@ export default defineEventHandler(async (event) => {
         artists: Array.isArray(track.artists) ? track.artists.map((artist: any) => artist?.name).filter(Boolean) : [],
         durationMs: track.duration_ms || 0,
         externalUrl: track.external_urls?.spotify || null,
+        image: pickThumbnail(track.album?.images ?? track.images),
       })
     }
 
@@ -54,3 +55,14 @@ export default defineEventHandler(async (event) => {
 
   return { tracks }
 })
+
+// Spotify returns images largest first; the smallest one that is still >= 64px is enough for a thumbnail
+function pickThumbnail(images: unknown): string | null {
+  if (!Array.isArray(images) || images.length === 0) {
+    return null
+  }
+
+  const sorted = images.filter((image: any) => typeof image?.url === "string").sort((a: any, b: any) => (a.width ?? 0) - (b.width ?? 0))
+
+  return (sorted.find((image: any) => (image.width ?? 0) >= 64) ?? sorted.at(-1))?.url ?? null
+}
