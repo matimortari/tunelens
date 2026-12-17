@@ -43,7 +43,7 @@ export async function handleOAuthUser(event: H3Event, userData: OAuthUserData, t
       }
     : undefined
 
-  await createAuthenticatedSession(event, sessionUser, spotifySession ? { spotify: spotifySession } : {})
+  await createAuthenticatedSession(event, sessionUser, spotifySession ? { secure: { spotify: spotifySession } } : {})
 
   return sendRedirect(event, "/")
 }

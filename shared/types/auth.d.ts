@@ -12,6 +12,10 @@ declare module "#auth-utils" {
     expiresAt: Date | string
     lastActivityAt: Date | string
     sessionId?: string
+  }
+
+  // Server-only: never sent to the browser
+  interface SecureSessionData {
     spotify?: {
       accessToken: string
       refreshToken?: string | null

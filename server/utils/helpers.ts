@@ -42,7 +42,7 @@ export function generateToken(byteLength: number = 12): string {
  */
 export async function getSpotifyAccessToken(event: H3Event): Promise<string> {
   const session = await assertValidUserSession(event, await getUserSession(event))
-  const accessToken = session.spotify?.accessToken
+  const accessToken = session.secure?.spotify?.accessToken
   if (!accessToken) {
     throw createError({ statusCode: 401, statusMessage: "Missing Spotify session. Please sign in." })
   }
