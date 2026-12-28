@@ -1,10 +1,4 @@
-import type { ColorHistogram, PaletteColor } from "~/utils/color-palette"
-
-export type CoverStyle = "blend" | "bands"
-
 const SAMPLE_SIZE = 64
-const MAX_ALBUMS = 150
-const PALETTE_SIZE = 8
 const COVER_SIZE = 640
 
 /**
@@ -25,7 +19,7 @@ export function useCoverSuggestion(tracks: Ref<PlaylistTrack[]>, weighted: Ref<b
         counts.set(track.image, (counts.get(track.image) ?? 0) + 1)
       }
     }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, MAX_ALBUMS)
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 150)
   })
 
   // Histograms with weight 1 per image, so toggling the weighting re-mixes without downloading the covers again
@@ -49,7 +43,7 @@ export function useCoverSuggestion(tracks: Ref<PlaylistTrack[]>, weighted: Ref<b
     const histograms = albums.map(([url]) => sampled.get(url)!)
     const weights = albums.map(([, count]) => (weighted.value ? count : 1))
 
-    palette.value = extractPalette(mergeHistograms(histograms, weights), PALETTE_SIZE)
+    palette.value = extractPalette(mergeHistograms(histograms, weights), 8)
     failed.value = albumImages.value.length > 0 && histograms.length === 0
     analyzing.value = false
   }
@@ -93,12 +87,14 @@ function sampleImage(url: string): Promise<ColorHistogram | null> {
 
 interface DrawOptions {
   palette: PaletteColor[]
-  style: CoverStyle
+  style: "blend" | "bands"
   seed: number
   title?: string
 }
 
-/** Draws the suggested cover on the given canvas (square, COVER_SIZE px). */
+/**
+ * Draws the suggested cover on the given canvas (square, COVER_SIZE px).
+ */
 export function drawCover(canvas: HTMLCanvasElement, { palette, style, seed, title }: DrawOptions) {
   canvas.width = COVER_SIZE
   canvas.height = COVER_SIZE
@@ -112,11 +108,10 @@ export function drawCover(canvas: HTMLCanvasElement, { palette, style, seed, tit
   }
 
   const byLuminance = [...palette].sort((a, b) => luminance(a) - luminance(b))
-  // The color behind the title (bottom of the cover), used to pick a readable text color
   let titleBackground = byLuminance[0]!
 
+  // One band per color, as thick as the color's share of the playlist
   if (style === "bands") {
-    // One band per color, as thick as the color's share of the playlist
     const total = palette.reduce((sum, color) => sum + color.weight, 0) || 1
     const order = random() > 0.5 ? byLuminance : [...byLuminance].reverse()
     titleBackground = order.at(-1)!
@@ -128,8 +123,8 @@ export function drawCover(canvas: HTMLCanvasElement, { palette, style, seed, tit
       y += height
     }
   }
+  // Dark base with soft blurred blobs of each color, bigger for the dominant ones
   else {
-    // Dark base with soft blurred blobs of each color, bigger for the dominant ones
     ctx.fillStyle = byLuminance[0]!.hex
     ctx.fillRect(0, 0, size, size)
     ctx.filter = `blur(${size / 8}px)`
@@ -188,7 +183,7 @@ function drawTitle(ctx: CanvasRenderingContext2D, size: number, title: string, b
     fontSize *= 0.9
   }
 
-  ctx.fillStyle = readableTextColor(background)
+  ctx.fillStyle = luminance(background) > 0.4 ? "#111111" : "#ffffff"
   ctx.textBaseline = "bottom"
   const lineHeight = fontSize * 1.05
   lines.slice(0, 3).forEach((line, index, visible) => {

@@ -13,8 +13,8 @@
       },
       "devDependencies": {
         "@antfu/eslint-config": "10.0.0",
-        "@iconify-json/ph": "1.2.2",
         "@iconify-json/simple-icons": "1.2.103",
+        "@iconify-json/tabler": "1.2.55",
         "@nuxt/fonts": "1.2.0",
         "@nuxt/icon": "2.6.3",
         "@tailwindcss/vite": "4.3.5",
@@ -212,9 +212,9 @@
 
     "@humanwhocodes/retry": ["@humanwhocodes/retry@0.4.3", "", {}, "sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ=="],
 
-    "@iconify-json/ph": ["@iconify-json/ph@1.2.2", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-PgkEZNtqa8hBGjHXQa4pMwZa93hmfu8FUSjs/nv4oUU6yLsgv+gh9nu28Kqi8Fz9CCVu4hj1MZs9/60J57IzFw=="],
-
     "@iconify-json/simple-icons": ["@iconify-json/simple-icons@1.2.103", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-FMn+aVTsqQdYOwf5reCXXtfWapb+4ijI6WrU8ej1spWXWfA+d41TBXcKagHFwiHZyqt7kP7F04AiG1dYj2R06w=="],
+
+    "@iconify-json/tabler": ["@iconify-json/tabler@1.2.55", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-9jsilVbqIytfgA3CV8KUe75i3quhh6IuwHbtJjOUxIBy9GWqSYRsts/bqNt1OFGav6nU5TjZ9jm5VawMzpc0bw=="],
 
     "@iconify/collections": ["@iconify/collections@1.0.768", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-udBsNOj5OEEW7XUWh7lFdG9iVnN6g++VQbPCIp/L73Cdih6Gjt+NjYXQFVSepxjgSjtWNpy972QoAq3dyOJDwQ=="],
 

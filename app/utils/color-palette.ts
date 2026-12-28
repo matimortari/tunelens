@@ -1,20 +1,3 @@
-export interface RGB {
-  r: number
-  g: number
-  b: number
-}
-
-export interface PaletteColor extends RGB {
-  hex: string
-  weight: number
-}
-
-/** Color buckets of one image: key is the quantized color, value its accumulated sums. */
-export type ColorHistogram = Map<number, { count: number, r: number, g: number, b: number }>
-
-// 4 bits per channel: 4096 buckets, coarse enough to merge JPEG noise, fine enough to keep distinct hues
-const QUANT_SHIFT = 4
-
 /**
  * Builds a color histogram from raw RGBA pixels (as returned by canvas getImageData).
  * Every image ends up with a total weight of 1, so a big cover doesn't count more than a small one.
@@ -31,7 +14,7 @@ export function buildHistogram(pixels: Uint8ClampedArray, weight = 1): ColorHist
     const r = pixels[i]!
     const g = pixels[i + 1]!
     const b = pixels[i + 2]!
-    const key = ((r >> QUANT_SHIFT) << 8) | ((g >> QUANT_SHIFT) << 4) | (b >> QUANT_SHIFT)
+    const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4)
     const bucket = histogram.get(key) ?? { count: 0, r: 0, g: 0, b: 0 }
     bucket.count++
     bucket.r += r
@@ -44,7 +27,6 @@ export function buildHistogram(pixels: Uint8ClampedArray, weight = 1): ColorHist
   if (opaque > 0) {
     const scale = weight / opaque
     for (const bucket of histogram.values()) {
-      // Scaling sums and count together keeps the average color of the bucket unchanged
       bucket.r *= scale
       bucket.g *= scale
       bucket.b *= scale
@@ -55,7 +37,10 @@ export function buildHistogram(pixels: Uint8ClampedArray, weight = 1): ColorHist
   return histogram
 }
 
-/** Merges several histograms (one per album) into a single one, each multiplied by its weight (default 1). */
+/**
+ * Merges several histograms (one per album) into a single one.
+ * Each histogram is multiplied by its weight (default 1).
+ */
 export function mergeHistograms(histograms: ColorHistogram[], weights?: number[]): ColorHistogram {
   const merged: ColorHistogram = new Map()
 
@@ -84,13 +69,11 @@ export function extractPalette(histogram: ColorHistogram, size = 8): PaletteColo
     return []
   }
 
-  const candidates = [...histogram.values()]
-    .map((bucket) => {
-      const color = { r: bucket.r / bucket.count, g: bucket.g / bucket.count, b: bucket.b / bucket.count }
-      const share = bucket.count / total
-      return { ...color, share, score: share * (0.35 + saturation(color)) }
-    })
-    .sort((a, b) => b.score - a.score)
+  const candidates = [...histogram.values()].map((bucket) => {
+    const color = { r: bucket.r / bucket.count, g: bucket.g / bucket.count, b: bucket.b / bucket.count }
+    const share = bucket.count / total
+    return { ...color, share, score: share * (0.35 + saturation(color)) }
+  }).sort((a, b) => b.score - a.score)
 
   const picked: typeof candidates = []
   for (const minDistance of [60, 40, 25, 15]) {
@@ -116,15 +99,16 @@ export function extractPalette(histogram: ColorHistogram, size = 8): PaletteColo
     weights[nearest]! += candidate.share
   }
 
-  return picked
-    .map((color, index) => {
-      const rgb = { r: Math.round(color.r), g: Math.round(color.g), b: Math.round(color.b) }
-      return { ...rgb, hex: toHex(rgb), weight: weights[index]! }
-    })
-    .sort((a, b) => b.weight - a.weight)
+  return picked.map((color, index) => {
+    const rgb = { r: Math.round(color.r), g: Math.round(color.g), b: Math.round(color.b) }
+    return { ...rgb, hex: `#${[rgb.r, rgb.g, rgb.b].map(v => v.toString(16).padStart(2, "0")).join("")}`, weight: weights[index]! }
+  }).sort((a, b) => b.weight - a.weight)
 }
 
-/** Perceptually weighted RGB distance ("redmean"), cheap and good enough for palette picking. */
+/**
+ * Computes the perceptually weighted RGB distance ("redmean").
+ * Cheap and good enough for palette picking.
+ */
 export function colorDistance(a: RGB, b: RGB): number {
   const rMean = (a.r + b.r) / 2
   const dr = a.r - b.r
@@ -139,7 +123,9 @@ export function saturation({ r, g, b }: RGB): number {
   return max === 0 ? 0 : (max - min) / max
 }
 
-/** Relative luminance (WCAG), 0 = black, 1 = white. */
+/**
+ * Computes the relative luminance (WCAG), from 0 (black) to 1 (white).
+ */
 export function luminance({ r, g, b }: RGB): number {
   const channel = (value: number) => {
     const v = value / 255
@@ -148,16 +134,9 @@ export function luminance({ r, g, b }: RGB): number {
   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
 }
 
-/** Black or white, whichever reads better on top of the given color. */
-export function readableTextColor(background: RGB): string {
-  return luminance(background) > 0.4 ? "#111111" : "#ffffff"
-}
-
-export function toHex({ r, g, b }: RGB): string {
-  return `#${[r, g, b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("")}`
-}
-
-/** Small deterministic PRNG, so the same seed always draws the same cover. */
+/**
+ * Creates a small deterministic PRNG, so the same seed always draws the same cover.
+ */
 export function seededRandom(seed: number): () => number {
   let state = seed >>> 0
   return () => {

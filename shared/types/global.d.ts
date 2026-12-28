@@ -33,6 +33,19 @@ interface DialogPayloads {
   tracklist: Playlist | null
 }
 
+interface RGB {
+  r: number
+  g: number
+  b: number
+}
+
+interface PaletteColor extends RGB {
+  hex: string
+  weight: number
+}
+
+type ColorHistogram = Map<number, { count: number, r: number, g: number, b: number }>
+
 interface Toast {
   id: string
   message: string
