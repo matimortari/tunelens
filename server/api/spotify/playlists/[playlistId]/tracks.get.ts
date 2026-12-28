@@ -13,9 +13,9 @@ export default defineEventHandler(async (event) => {
   let nextURL: string | null = `/playlists/${encodedPlaylistId}/items?limit=100`
 
   while (nextURL) {
-    let page: { items?: Array<{ item?: any, track?: any }>, next?: string | null }
+    let page: { items?: Array<{ item?: any, track?: any, added_at?: string }>, next?: string | null }
     try {
-      page = await fetchSpotify<{ items?: Array<{ item?: any, track?: any }>, next?: string | null }>(nextURL, accessToken)
+      page = await fetchSpotify<{ items?: Array<{ item?: any, track?: any, added_at?: string }>, next?: string | null }>(nextURL, accessToken)
     }
     catch (err: any) {
       if (err?.statusCode === 403 && /insufficient client scope/i.test(err?.statusMessage ?? "")) {
@@ -32,14 +32,7 @@ export default defineEventHandler(async (event) => {
         continue
       }
 
-      tracks.push({
-        id: track.id || crypto.randomUUID(),
-        name: track.name || "Unknown Track",
-        artists: Array.isArray(track.artists) ? track.artists.map((artist: any) => artist?.name).filter(Boolean) : [],
-        durationMs: track.duration_ms || 0,
-        externalUrl: track.external_urls?.spotify || null,
-        image: pickThumbnail(track.album?.images ?? track.images),
-      })
+      tracks.push(toPlaylistTrack(track, item.added_at))
     }
 
     nextURL = page.next || null

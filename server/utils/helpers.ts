@@ -92,6 +92,23 @@ export async function fetchSpotify<T>(pathOrUrl: string, accessToken: string, op
 }
 
 /**
+ * Maps a Spotify track object; addedAt is when it was added, liked or played.
+ */
+export function toPlaylistTrack(track: any, addedAt?: string | null): PlaylistTrack {
+  return {
+    id: track.id || crypto.randomUUID(),
+    name: track.name || "Unknown Track",
+    artists: Array.isArray(track.artists) ? track.artists.map((artist: any) => artist?.name).filter(Boolean) : [],
+    durationMs: track.duration_ms || 0,
+    externalUrl: track.external_urls?.spotify || null,
+    image: pickThumbnail(track.album?.images ?? track.images),
+    uri: track.uri || null,
+    album: track.album?.name || null,
+    addedAt: addedAt || null,
+  }
+}
+
+/**
  * Picks the smallest image that is still at least 64px wide, enough for a thumbnail.
  * Falls back to the largest one available, or null when there are no images.
  */

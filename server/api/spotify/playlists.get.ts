@@ -16,6 +16,9 @@ export default defineEventHandler(async (event) => {
         tracksTotal: item.items?.total ?? item.tracks?.total ?? 0,
         ownerName: item.owner?.display_name || "Unknown",
         isPublic: typeof item.public === "boolean" ? item.public : null,
+        ownerId: item.owner?.id || null,
+        externalUrl: item.external_urls?.spotify || null,
+        snapshotId: item.snapshot_id || null,
       })
     }
 

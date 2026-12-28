@@ -12,6 +12,9 @@ interface Playlist {
   tracksTotal: number
   ownerName: string
   isPublic: boolean | null
+  ownerId: string | null
+  externalUrl: string | null
+  snapshotId: string | null
 }
 
 interface PlaylistTrack {
@@ -21,6 +24,9 @@ interface PlaylistTrack {
   durationMs: number
   externalUrl: string | null
   image: string | null
+  uri: string | null
+  album: string | null
+  addedAt: string | null
 }
 
 interface DialogPayloads {
