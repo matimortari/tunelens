@@ -8,6 +8,7 @@ export default defineEventHandler(async (event) => {
 
   const encodedPlaylistId = encodeURIComponent(playlistId)
   const tracks: PlaylistTrack[] = []
+  let position = 0
 
   // Spotify reference: GET /v1/playlists/{playlist_id}/items
   let nextURL: string | null = `/playlists/${encodedPlaylistId}/items?limit=100`
@@ -28,11 +29,12 @@ export default defineEventHandler(async (event) => {
 
     for (const item of page.items || []) {
       const track = item.item || item.track
+      const index = position++
       if (!track || typeof track !== "object") {
         continue
       }
 
-      tracks.push(toPlaylistTrack(track, item.added_at))
+      tracks.push({ ...toPlaylistTrack(track, item.added_at), position: index })
     }
 
     nextURL = page.next || null

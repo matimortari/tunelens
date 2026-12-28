@@ -62,7 +62,7 @@ async function refreshSpotifyToken(event: H3Event, session: any): Promise<string
  * Performs an authenticated request against the Spotify Web API (path or absolute URL).
  * Maps upstream failures to meaningful HTTP errors.
  */
-export async function fetchSpotify<T>(pathOrUrl: string, accessToken: string, options: { method?: "PUT", body?: string, headers?: Record<string, string> } = {}): Promise<T> {
+export async function fetchSpotify<T>(pathOrUrl: string, accessToken: string, options: { method?: "POST" | "PUT" | "DELETE", body?: string | Record<string, unknown>, headers?: Record<string, string> } = {}): Promise<T> {
   const url = pathOrUrl.startsWith("http") ? pathOrUrl : `https://api.spotify.com/v1${pathOrUrl}`
 
   try {

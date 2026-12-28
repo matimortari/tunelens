@@ -27,6 +27,7 @@ interface PlaylistTrack {
   uri: string | null
   album: string | null
   addedAt: string | null
+  position?: number
 }
 
 interface DialogPayloads {
