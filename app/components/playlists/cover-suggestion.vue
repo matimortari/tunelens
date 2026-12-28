@@ -14,7 +14,7 @@
 
     <template v-else-if="palette.length > 0">
       <div class="flex flex-col gap-4 md:flex-row">
-        <canvas ref="canvas" class="aspect-square w-full rounded-lg shadow-md md:w-64" :aria-label="`Suggested cover for ${name}`" role="img" />
+        <canvas ref="canvas" class="aspect-square w-full rounded-lg shadow-md md:w-64" :aria-label="`Suggested cover for ${playlist.name}`" role="img" />
 
         <div class="flex flex-1 flex-col gap-3">
           <div class="flex flex-col gap-1">
@@ -57,7 +57,7 @@
             Show playlist name
           </label>
 
-          <div class="navigation-group mt-auto">
+          <div class="navigation-group mt-auto flex-wrap">
             <button type="button" class="btn-ghost" @click="seed++">
               <icon name="ph:shuffle-bold" size="20" />
               <span>Shuffle</span>
@@ -65,6 +65,14 @@
             <button type="button" class="btn-ghost" @click="download">
               <icon name="ph:download-simple-bold" size="20" />
               <span>Download</span>
+            </button>
+            <button
+              v-if="playlist.ownerId === user?.id" type="button"
+              class="btn-primary" :disabled="playlistStore.uploadingCover"
+              @click="upload"
+            >
+              <icon name="ph:upload-simple-bold" size="20" />
+              <span>Set on Spotify</span>
             </button>
           </div>
         </div>
@@ -74,24 +82,20 @@
 </template>
 
 <script setup lang="ts">
-import type { CoverStyle } from "~/composables/use-cover-suggestion"
+const props = defineProps<{
+  playlist: Playlist
+  tracks: PlaylistTrack[]
+}>()
 
-const props = defineProps<{ name: string, tracks: PlaylistTrack[] }>()
-
-const { toast } = useUI()
-const weighted = ref(true)
-const { palette, analyzing, failed, albumCount } = useCoverSuggestion(toRef(props, "tracks"), weighted)
-
+const { toast, confirm } = useUI()
+const { user } = useUserSession()
+const playlistStore = usePlaylistStore()
 const canvas = useTemplateRef<HTMLCanvasElement>("canvas")
-const style = ref<CoverStyle>("blend")
+const weighted = ref(true)
+const style = ref<"blend" | "bands">("blend")
 const showTitle = ref(true)
 const seed = ref(1)
-
-watchEffect(() => {
-  if (canvas.value) {
-    drawCover(canvas.value, { palette: palette.value, style: style.value, seed: seed.value, title: showTitle.value ? props.name : undefined })
-  }
-})
+const { palette, analyzing, failed, albumCount } = useCoverSuggestion(toRef(props, "tracks"), weighted)
 
 function download() {
   canvas.value?.toBlob((blob) => {
@@ -101,19 +105,39 @@ function download() {
     }
     const link = document.createElement("a")
     link.href = URL.createObjectURL(blob)
-    link.download = `${props.name.replace(/[^\w-]+/g, "-").toLowerCase() || "playlist"}-cover.png`
+    link.download = `${props.playlist.name.replace(/[^\w-]+/g, "-").toLowerCase() || "playlist"}-cover.png`
     link.click()
     URL.revokeObjectURL(link.href)
   }, "image/png")
 }
 
-async function copyHex(hex: string) {
-  try {
-    await navigator.clipboard.writeText(hex)
-    toast.success(`Copied ${hex}`)
+async function upload() {
+  const confirmed = await confirm({ title: "Replace cover", message: `The current cover of "${props.playlist.name}" on Spotify will be replaced. This can't be undone.`, confirmLabel: "Replace", variant: "danger" })
+  if (!confirmed || !canvas.value) {
+    return
   }
-  catch {
-    toast.error("Failed to copy color")
+
+  // Lowers the JPEG quality until the base64 fits Spotify's 256 KB limit
+  let dataURL = ""
+  for (let quality = 9; quality > 0; quality--) {
+    dataURL = canvas.value.toDataURL("image/jpeg", quality / 10)
+    if (dataURL.split(",")[1]!.length <= 256 * 1024) {
+      break
+    }
   }
+
+  await playlistStore.uploadCover(props.playlist.id, dataURL)
+  toast.success("Cover updated on Spotify")
 }
+
+async function copyHex(hex: string) {
+  await navigator.clipboard.writeText(hex)
+  toast.success(`Copied ${hex}`)
+}
+
+watchEffect(() => {
+  if (canvas.value) {
+    drawCover(canvas.value, { palette: palette.value, style: style.value, seed: seed.value, title: showTitle.value ? props.playlist.name : undefined })
+  }
+})
 </script>

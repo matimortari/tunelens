@@ -17,10 +17,19 @@
       </p>
     </div>
 
-    <button type="button" class="btn mt-auto" @click="emit('open', playlist)">
-      <icon name="ph:list-bullets-bold" size="20" />
-      <span>View Tracklist</span>
-    </button>
+    <div class="navigation-group mt-auto">
+      <button type="button" class="btn flex-1" @click="emit('open', playlist)">
+        <icon name="ph:list-bullets-bold" size="20" />
+        <span>View Tracklist</span>
+      </button>
+      <nuxt-link
+        v-if="playlist.externalUrl" :to="playlist.externalUrl"
+        target="_blank" class="btn"
+        aria-label="Open in Spotify"
+      >
+        <icon name="simple-icons:spotify" size="20" />
+      </nuxt-link>
+    </div>
   </article>
 </template>
 
