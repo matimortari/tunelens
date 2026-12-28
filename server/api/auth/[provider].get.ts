@@ -26,9 +26,6 @@ const extractUserData: Record<string, (user: any) => Omit<OAuthUserData, "provid
 }
 
 export default defineEventHandler(async (event: H3Event) => {
-  const ip = getRequestIP(event, { xForwardedFor: true }) || "unknown"
-  await enforceRateLimit(event, `auth:oauth:${ip}`, 5, 60 * 1000)
-
   const provider = event.context.params?.provider
   const config = provider ? getOAuthConfig(provider) : null
   if (!provider || !config) {

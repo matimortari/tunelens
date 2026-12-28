@@ -1,9 +1,4 @@
 export default defineEventHandler(async (event) => {
-  const sessionUser = await getUserFromSession(event)
-
-  // Rate limit: 200 requests per hour per user
-  await enforceRateLimit(event, `spotify:tracks:${sessionUser.id}`, 200)
-
   const accessToken = await getSpotifyAccessToken(event)
 
   const playlistId = event.context.params?.playlistId

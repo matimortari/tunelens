@@ -11,7 +11,6 @@ declare module "#auth-utils" {
     loggedInAt: Date | string
     expiresAt: Date | string
     lastActivityAt: Date | string
-    sessionId?: string
   }
 
   // Server-only: never sent to the browser
@@ -23,16 +22,6 @@ declare module "#auth-utils" {
       scope?: string
       expiresAt?: number | null
     }
-  }
-
-  interface Account {
-    id: string
-    userId: string
-    provider: string
-    providerAccountId: string
-    user?: User
-    createdAt?: Date | string
-    updatedAt?: Date | string
   }
 }
 
