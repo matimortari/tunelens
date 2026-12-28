@@ -10,7 +10,7 @@ export const usePlaylistStore = defineStore("playlist", () => {
     loading.value = true
 
     try {
-      const res = await $fetch<{ playlists: Playlist[] }>("/api/spotify/playlists", { method: "GET", credentials: "include" })
+      const res = await $fetch<{ playlists: Playlist[] }>("/api/spotify/playlists", { method: "GET", credentials: "include", retry: false })
       playlists.value = res.playlists || []
       return res.playlists
     }
@@ -30,7 +30,7 @@ export const usePlaylistStore = defineStore("playlist", () => {
     tracks.value = []
 
     try {
-      const res = await $fetch<{ tracks: PlaylistTrack[] }>(`/api/spotify/playlists/${playlistId}/tracks`, { method: "GET", credentials: "include" })
+      const res = await $fetch<{ tracks: PlaylistTrack[] }>(`/api/spotify/playlists/${playlistId}/tracks`, { method: "GET", credentials: "include", retry: false })
       tracks.value = res.tracks || []
       return res.tracks
     }

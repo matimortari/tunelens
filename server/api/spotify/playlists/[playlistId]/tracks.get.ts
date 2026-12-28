@@ -9,11 +9,8 @@ export default defineEventHandler(async (event) => {
   const encodedPlaylistId = encodeURIComponent(playlistId)
   const tracks: PlaylistTrack[] = []
 
-  // Spotify reference: GET /v1/playlists/{playlist_id}
-  await fetchSpotify(`/playlists/${encodedPlaylistId}?fields=id,name,tracks(total)`, accessToken)
-
-  // Spotify reference: GET /v1/playlists/{playlist_id}/items (track field is deprecated in favor of item)
-  let nextURL: string | null = `/playlists/${encodedPlaylistId}/items?limit=50&offset=0&additional_types=track`
+  // Spotify reference: GET /v1/playlists/{playlist_id}/items
+  let nextURL: string | null = `/playlists/${encodedPlaylistId}/items?limit=100`
 
   while (nextURL) {
     let page: { items?: Array<{ item?: any, track?: any }>, next?: string | null }
@@ -21,7 +18,7 @@ export default defineEventHandler(async (event) => {
       page = await fetchSpotify<{ items?: Array<{ item?: any, track?: any }>, next?: string | null }>(nextURL, accessToken)
     }
     catch (err: any) {
-      if (err?.statusCode === 403 && /insufficient|scope|forbidden/i.test(err?.statusMessage ?? "")) {
+      if (err?.statusCode === 403 && /insufficient client scope/i.test(err?.statusMessage ?? "")) {
         await destroyAuthenticatedSession(event)
         throw createError({ statusCode: 401, statusMessage: "Spotify authorization is missing playlist permissions. Please sign in again and approve access." })
       }
@@ -50,14 +47,3 @@ export default defineEventHandler(async (event) => {
 
   return { tracks }
 })
-
-// Spotify returns images largest first; the smallest one that is still >= 64px is enough for a thumbnail
-function pickThumbnail(images: unknown): string | null {
-  if (!Array.isArray(images) || images.length === 0) {
-    return null
-  }
-
-  const sorted = images.filter((image: any) => typeof image?.url === "string").sort((a: any, b: any) => (a.width ?? 0) - (b.width ?? 0))
-
-  return (sorted.find((image: any) => (image.width ?? 0) >= 64) ?? sorted.at(-1))?.url ?? null
-}
