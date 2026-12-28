@@ -11,7 +11,7 @@
 
 ## Features
 
-- **Authentication:** OAuth sign-in via Spotify, with server-side session validation and Redis-based revocation.
+- **Authentication:** OAuth sign-in via Spotify, with server-side session validation.
 - **Playlists:** Browse your own and collaborative playlists, with cover art, owner, and track counts.
 - **Tracklists:** Open any playlist to view its tracks as a list or as raw `Artist - Track` text, ready to copy.
 
@@ -19,8 +19,6 @@
 
 - **Nuxt.js** with **Vue** composition API and **Nitro** server engine.
 - **OAuth** authentication with Spotify.
-- **Prisma** for **PostgreSQL** database management.
-- **Redis** for caching and rate limiting.
 - **Pinia** for state management.
 - **TypeScript**.
 - **ESLint**.
