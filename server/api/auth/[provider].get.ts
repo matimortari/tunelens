@@ -9,7 +9,17 @@ function getOAuthConfig(provider: string) {
       clientId: process.env.NUXT_OAUTH_SPOTIFY_CLIENT_ID,
       clientSecret: process.env.NUXT_OAUTH_SPOTIFY_CLIENT_SECRET,
       redirectURL: `${baseUrl}/api/auth/spotify`,
-      scope: ["user-read-email", "user-read-private", "playlist-read-private", "playlist-read-collaborative"],
+      scope: [
+        "playlist-read-private",
+        "playlist-read-collaborative",
+        "playlist-modify-private",
+        "playlist-modify-public",
+        "ugc-image-upload",
+        "user-library-read",
+        "user-library-modify",
+        "user-top-read",
+        "user-read-recently-played",
+      ],
     }
   }
 
@@ -20,7 +30,6 @@ const extractUserData: Record<string, (user: any) => Omit<OAuthUserData, "provid
   spotify: user => ({
     id: user.id?.toString(),
     name: user.display_name || user.name,
-    email: user.email || (user.id ? `${user.id}@spotify.local` : undefined),
     image: user.images?.[0]?.url ?? null,
   }),
 }
@@ -49,7 +58,7 @@ export default defineEventHandler(async (event: H3Event) => {
       }
 
       const userData = extractor(user)
-      if (!userData.id || !userData.email) {
+      if (!userData.id) {
         throw createError({ statusCode: 400, statusMessage: `Missing required user data from ${provider}` })
       }
 

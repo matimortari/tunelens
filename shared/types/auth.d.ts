@@ -1,7 +1,6 @@
 declare module "#auth-utils" {
   interface User {
     id: string
-    email: string
     name: string
     image?: string | null
   }
@@ -27,7 +26,6 @@ declare module "#auth-utils" {
 
 interface OAuthUserData {
   id: string
-  email: string
   name: string
   image: string | null
   provider: "spotify"
