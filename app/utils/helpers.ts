@@ -30,3 +30,24 @@ export function getErrorMessage(err: unknown, fallback: string): string {
 
   return fallback
 }
+
+/**
+ * Formats a track duration as "3:45" or "1:02:03".
+ */
+export function formatDuration(ms: number): string {
+  const total = Math.floor(ms / 1000)
+  const hours = Math.floor(total / 3600)
+  const minutes = Math.floor(total / 60) % 60
+  const seconds = String(total % 60).padStart(2, "0")
+
+  return hours ? `${hours}:${String(minutes).padStart(2, "0")}:${seconds}` : `${minutes}:${seconds}`
+}
+
+/**
+ * Formats a playlist duration as "3 hr 12 min" or "45 min".
+ */
+export function formatTotalDuration(ms: number): string {
+  const minutes = Math.round(ms / 60000)
+
+  return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} hr ${minutes % 60} min`
+}

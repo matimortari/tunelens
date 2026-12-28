@@ -4,6 +4,7 @@ export const usePlaylistStore = defineStore("playlist", () => {
   const tracks = ref<PlaylistTrack[]>([])
   const loading = ref(false)
   const loadingTracks = ref(false)
+  const uploadingCover = ref(false)
 
   let tracksRequest = 0
 
@@ -56,6 +57,8 @@ export const usePlaylistStore = defineStore("playlist", () => {
   }
 
   async function uploadCover(playlistId: string, dataURL: string) {
+    uploadingCover.value = true
+
     try {
       await $fetch(`/api/spotify/playlists/${playlistId}/cover`, { method: "PUT", body: { image: dataURL.split(",")[1] }, credentials: "include", retry: false })
       const playlist = playlists.value.find(item => item.id === playlistId)
@@ -69,6 +72,9 @@ export const usePlaylistStore = defineStore("playlist", () => {
       console.error("uploadCover error:", err)
       throw err
     }
+    finally {
+      uploadingCover.value = false
+    }
   }
 
   function reset() {
@@ -81,6 +87,7 @@ export const usePlaylistStore = defineStore("playlist", () => {
     tracks,
     loading,
     loadingTracks,
+    uploadingCover,
     getPlaylists,
     getTracks,
     uploadCover,
