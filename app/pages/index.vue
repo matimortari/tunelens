@@ -68,7 +68,7 @@
   </div>
 
   <header v-else class="flex flex-col items-center gap-4 text-center">
-    <img src="/favicon.svg" alt="TuneLens" class="size-16">
+    <img src="/assets/symbol.png" alt="Logo" width="65">
 
     <div class="flex max-w-xl flex-col gap-4">
       <h1 class="font-display font-normal">
