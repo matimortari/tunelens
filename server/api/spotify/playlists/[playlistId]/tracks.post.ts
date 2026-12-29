@@ -21,3 +21,38 @@ export default defineEventHandler(async (event) => {
 
   return { snapshotId: result.snapshot_id }
 })
+
+defineRouteMeta({
+  openAPI: {
+    summary: "Add tracks to playlist",
+    description: "Adds 1 to 100 tracks or episodes to a playlist, at the end or at a given position.",
+    tags: ["Playlists"],
+    parameters: [
+      { in: "path", name: "playlistId", required: true, schema: { type: "string" }, description: "Spotify playlist ID." },
+    ],
+    requestBody: {
+      required: true,
+      content: {
+        "application/json": {
+          schema: {
+            type: "object",
+            required: ["uris"],
+            properties: {
+              uris: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 100, description: "Spotify track or episode URIs." },
+              position: { type: "integer", minimum: 0, description: "Position to insert at. Defaults to the end." },
+            },
+          },
+        },
+      },
+    },
+    responses: {
+      200: { description: "Tracks added, with the new snapshot ID" },
+      400: { description: "Invalid input" },
+      401: { description: "Unauthenticated or expired Spotify authorization" },
+      403: { description: "Spotify denied access or a required scope is missing" },
+      404: { description: "Playlist not found" },
+      429: { description: "Spotify rate limit reached" },
+      502: { description: "Failed to reach Spotify" },
+    },
+  },
+})

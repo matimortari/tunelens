@@ -42,3 +42,23 @@ export default defineEventHandler(async (event) => {
 
   return { tracks }
 })
+
+defineRouteMeta({
+  openAPI: {
+    summary: "Get library tracks",
+    description: "Returns the current user's liked, top, or recently played tracks. Top and recent are limited to 50.",
+    tags: ["Library"],
+    parameters: [
+      { in: "path", name: "source", required: true, schema: { type: "string", enum: ["liked", "top", "recent"] }, description: "Track source." },
+      { in: "query", name: "range", required: false, schema: { type: "string", enum: ["short_term", "medium_term", "long_term"], default: "medium_term" }, description: "Time range, used only by the top source." },
+    ],
+    responses: {
+      200: { description: "List of tracks" },
+      400: { description: "Unknown source or time range" },
+      401: { description: "Unauthenticated or expired Spotify authorization" },
+      403: { description: "Spotify denied access or a required scope is missing" },
+      429: { description: "Spotify rate limit reached" },
+      502: { description: "Failed to reach Spotify" },
+    },
+  },
+})

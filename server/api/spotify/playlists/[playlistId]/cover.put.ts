@@ -25,3 +25,37 @@ export default defineEventHandler(async (event) => {
 
   return { success: true }
 })
+
+defineRouteMeta({
+  openAPI: {
+    summary: "Update playlist cover",
+    description: "Replaces the playlist cover image.",
+    tags: ["Playlists"],
+    parameters: [
+      { in: "path", name: "playlistId", required: true, schema: { type: "string" }, description: "Spotify playlist ID." },
+    ],
+    requestBody: {
+      required: true,
+      content: {
+        "application/json": {
+          schema: {
+            type: "object",
+            required: ["image"],
+            properties: {
+              image: { type: "string", description: "Base64-encoded JPEG of up to 256 KB, without the data URL prefix." },
+            },
+          },
+        },
+      },
+    },
+    responses: {
+      200: { description: "Cover updated" },
+      400: { description: "Invalid image" },
+      401: { description: "Unauthenticated or expired Spotify authorization" },
+      403: { description: "Spotify denied access or a required scope is missing" },
+      404: { description: "Playlist not found" },
+      429: { description: "Spotify rate limit reached" },
+      502: { description: "Failed to reach Spotify" },
+    },
+  },
+})

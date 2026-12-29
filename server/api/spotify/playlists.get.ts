@@ -27,3 +27,18 @@ export default defineEventHandler(async (event) => {
 
   return { playlists }
 })
+
+defineRouteMeta({
+  openAPI: {
+    summary: "Get playlists",
+    description: "Returns all playlists owned or followed by the current user.",
+    tags: ["Playlists"],
+    responses: {
+      200: { description: "List of playlists" },
+      401: { description: "Unauthenticated or expired Spotify authorization" },
+      403: { description: "Spotify denied access or a required scope is missing" },
+      429: { description: "Spotify rate limit reached" },
+      502: { description: "Failed to reach Spotify" },
+    },
+  },
+})

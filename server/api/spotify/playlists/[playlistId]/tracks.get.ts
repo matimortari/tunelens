@@ -42,3 +42,23 @@ export default defineEventHandler(async (event) => {
 
   return { tracks }
 })
+
+defineRouteMeta({
+  openAPI: {
+    summary: "Get playlist tracks",
+    description: "Returns all tracks of a playlist, with their positions.",
+    tags: ["Playlists"],
+    parameters: [
+      { in: "path", name: "playlistId", required: true, schema: { type: "string" }, description: "Spotify playlist ID." },
+    ],
+    responses: {
+      200: { description: "List of tracks" },
+      400: { description: "Missing playlist ID" },
+      401: { description: "Unauthenticated or expired Spotify authorization" },
+      403: { description: "Spotify denied access or a required scope is missing" },
+      404: { description: "Playlist not found" },
+      429: { description: "Spotify rate limit reached" },
+      502: { description: "Failed to reach Spotify" },
+    },
+  },
+})
