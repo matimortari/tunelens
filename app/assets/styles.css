@@ -2,17 +2,17 @@
 
 /* Color palette and core design primitives */
 :root {
-  --neutral-100: #f4f6f5;
-  --neutral-200: #e9ecea;
-  --neutral-300: #dbdfdd;
-  --neutral-400: #a0a8a4;
-  --neutral-500: #6f7773;
-  --neutral-600: #656d69;
-  --neutral-700: #4a524f;
-  --neutral-800: #333a37;
-  --neutral-900: #151a18;
-  --brand-primary: #348a72;
-  --brand-secondary: #2f4858;
+  --neutral-100: #faf8f9;
+  --neutral-200: #f1edef;
+  --neutral-300: #e1dadd;
+  --neutral-400: #aca2a7;
+  --neutral-500: #7b7076;
+  --neutral-600: #5f555a;
+  --neutral-700: #443b40;
+  --neutral-800: #241e21;
+  --neutral-900: #130f11;
+  --brand-primary: #b0386e;
+  --brand-secondary: #4f4a78;
   --red: #ca4d50;
   --green: #1c8757;
   --orange: #b06411;
@@ -77,8 +77,9 @@ html.dark {
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
 
-  --font-default: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-default: "Figtree", sans-serif;
+  --font-display: "Paytone One", sans-serif;
+  --font-mono: "DM Mono", monospace;
 
   --border-radius: 0.75rem;
   --default-transition-duration: 250ms;

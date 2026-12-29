@@ -60,13 +60,14 @@ export default defineNuxtConfig({
   fonts: {
     processCSSVariables: true,
     families: [
-      { name: "Inter", provider: "google", weights: ["300 800"] },
-      { name: "JetBrains Mono", provider: "google", weights: [400] },
+      { name: "Figtree", provider: "google", weights: ["300 800"] },
+      { name: "Paytone One", provider: "google", weights: [400] },
+      { name: "DM Mono", provider: "google", weights: [400] },
     ],
   },
   icon: {
     mode: "svg",
-    serverBundle: { collections: ["ph", "simple-icons"] },
+    serverBundle: { collections: ["tabler", "simple-icons"] },
     clientBundle: { scan: true },
   },
   ogImage: {

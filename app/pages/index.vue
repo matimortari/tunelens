@@ -25,7 +25,7 @@
 
     <Loading v-if="playlistStore.loading && playlistStore.playlists.length === 0" />
 
-    <Empty v-else-if="playlistStore.playlists.length === 0" message="No playlists found." icon-name="ph:playlist-bold" />
+    <Empty v-else-if="playlistStore.playlists.length === 0" message="No playlists found." icon-name="tabler:playlist" />
 
     <div v-else class="flex flex-col gap-4">
       <div class="flex flex-col gap-2 md:flex-row">
@@ -57,7 +57,7 @@
         </select>
       </div>
 
-      <Empty v-if="visiblePlaylists.length === 0" message="No playlists match your filters." icon-name="ph:magnifying-glass-bold" />
+      <Empty v-if="visiblePlaylists.length === 0" message="No playlists match your filters." icon-name="tabler:search" />
 
       <div v-else class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         <PlaylistsCard v-for="playlist in visiblePlaylists" :key="playlist.id" :playlist="playlist" @open="openPlaylist" />
@@ -71,7 +71,7 @@
     <img src="/favicon.svg" alt="TuneLens" class="size-16">
 
     <div class="flex max-w-xl flex-col gap-4">
-      <h1>
+      <h1 class="font-display font-normal">
         TuneLens
       </h1>
       <p class="text-muted-foreground">
@@ -109,9 +109,9 @@ const comparePlaylists = {
 }
 
 const collections = [
-  { id: "liked", name: "Liked Songs", description: "Songs you saved to your library.", icon: "ph:heart-bold" },
-  { id: "top", name: "Top Tracks", description: "Ranked by Spotify. Play counts are not available.", icon: "ph:chart-bar-bold" },
-  { id: "recent", name: "Recently Played", description: "Your last 50 plays.", icon: "ph:clock-counter-clockwise-bold" },
+  { id: "liked", name: "Liked Songs", description: "Songs you saved to your library.", icon: "tabler:heart" },
+  { id: "top", name: "Top Tracks", description: "Ranked by Spotify. Play counts are not available.", icon: "tabler:chart-bar" },
+  { id: "recent", name: "Recently Played", description: "Your last 50 plays.", icon: "tabler:history" },
 ].map(item => ({ ...item, image: null, tracksTotal: 0, ownerName: "", isPublic: null, ownerId: null, externalUrl: null, snapshotId: null }))
 
 const visiblePlaylists = computed(() => {

@@ -19,7 +19,7 @@
             </h4>
 
             <button type="button" aria-label="Close Dialog" class="btn-ghost" @mousedown="emit('update:isOpen', false)">
-              <icon name="ph:x-bold" size="20" />
+              <icon name="tabler:x" size="20" />
             </button>
           </header>
 

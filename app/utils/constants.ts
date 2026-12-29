@@ -1,9 +1,9 @@
 // Toasts
 export const TOAST_ICONS: { danger: string, success: string, warning: string, info: string } = {
-  danger: "ph:x-circle-bold",
-  success: "ph:check-circle-bold",
-  warning: "ph:warning-circle-bold",
-  info: "ph:info-bold",
+  danger: "tabler:circle-x",
+  success: "tabler:circle-check",
+  warning: "tabler:alert-circle",
+  info: "tabler:info-circle",
 }
 
 export const TOAST_TEXT: { danger: string, success: string, warning: string, info: string } = {

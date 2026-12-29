@@ -19,7 +19,7 @@
         </div>
 
         <button v-if="viewMode === 'raw' && rawTracklist" type="button" class="btn-ghost" @click="handleCopy">
-          <icon :name="copied ? 'ph:check-bold' : 'ph:copy-bold'" size="20" />
+          <icon :name="copied ? 'tabler:check' : 'tabler:copy'" size="20" />
           <span>Copy</span>
         </button>
       </div>
@@ -92,14 +92,14 @@
             aria-label="Move up" :disabled="playlistStore.updatingTracks || selected[0] === 1"
             @click="move(selected[0]!, playlistStore.tracks[selected[0]! - 2]!.position!)"
           >
-            <icon name="ph:arrow-up-bold" size="20" />
+            <icon name="tabler:arrow-up" size="20" />
           </button>
           <button
             type="button" class="btn-ghost"
             aria-label="Move down" :disabled="playlistStore.updatingTracks || selected[0] === playlistStore.tracks.length"
             @click="move(selected[0]!, playlistStore.tracks[selected[0]!]!.position! + 1)"
           >
-            <icon name="ph:arrow-down-bold" size="20" />
+            <icon name="tabler:arrow-down" size="20" />
           </button>
         </template>
         <button
@@ -115,7 +115,7 @@
         Loading tracklist...
       </p>
 
-      <Empty v-else-if="playlistStore.tracks.length === 0" :message="isCollection ? 'No tracks found.' : 'This playlist has no tracks.'" icon-name="ph:music-notes-bold" />
+      <Empty v-else-if="playlistStore.tracks.length === 0" :message="isCollection ? 'No tracks found.' : 'This playlist has no tracks.'" icon-name="tabler:music" />
 
       <PlaylistsCoverSuggestion v-else-if="viewMode === 'cover' && playlist" :playlist="playlist" :tracks="playlistStore.tracks" />
 
@@ -145,7 +145,7 @@
             class="size-10 shrink-0 rounded-md object-cover"
           >
           <div v-else class="flex size-10 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
-            <icon name="ph:music-note-bold" size="20" />
+            <icon name="tabler:music" size="20" />
           </div>
           <div class="flex min-w-0 flex-1 flex-col">
             <span class="truncate text-sm font-semibold">{{ track.number }}. {{ track.name }}</span>

@@ -2,7 +2,7 @@
   <article class="card flex flex-col gap-2">
     <img v-if="playlist.image" :src="playlist.image" :alt="`Cover art for ${playlist.name}`" class="h-40 w-full rounded-lg object-cover">
     <div v-else class="flex h-40 w-full items-center justify-center rounded-lg bg-muted text-muted-foreground">
-      <icon name="ph:music-notes-bold" size="30" />
+      <icon name="tabler:music" size="30" />
     </div>
 
     <div class="flex flex-col gap-1">
@@ -19,7 +19,7 @@
 
     <div class="navigation-group mt-auto">
       <button type="button" class="btn flex-1" @click="emit('open', playlist)">
-        <icon name="ph:list-bullets-bold" size="20" />
+        <icon name="tabler:list" size="20" />
         <span>View Tracklist</span>
       </button>
       <nuxt-link

@@ -59,11 +59,11 @@
 
           <div class="navigation-group mt-auto flex-wrap">
             <button type="button" class="btn-ghost" @click="seed++">
-              <icon name="ph:shuffle-bold" size="20" />
+              <icon name="tabler:arrows-shuffle" size="20" />
               <span>Shuffle</span>
             </button>
             <button type="button" class="btn-ghost" @click="download">
-              <icon name="ph:download-simple-bold" size="20" />
+              <icon name="tabler:download" size="20" />
               <span>Download</span>
             </button>
             <button
@@ -71,7 +71,7 @@
               class="btn-primary" :disabled="playlistStore.uploadingCover"
               @click="upload"
             >
-              <icon name="ph:upload-simple-bold" size="20" />
+              <icon name="tabler:upload" size="20" />
               <span>Set on Spotify</span>
             </button>
           </div>

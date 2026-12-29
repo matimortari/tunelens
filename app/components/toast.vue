@@ -15,7 +15,7 @@
             type="button" class="flex shrink-0 items-center justify-center rounded-sm border-none bg-transparent p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             aria-label="Close notification" @click="dismiss(toast.id)"
           >
-            <icon name="ph:x-bold" size="15" />
+            <icon name="tabler:x" size="15" />
           </button>
         </div>
       </TransitionGroup>
