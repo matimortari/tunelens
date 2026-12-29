@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "my-nuxt-app",
+      "name": "tunelens",
       "dependencies": {
         "@nuxtjs/color-mode": "4.1.0",
         "@nuxtjs/seo": "6.0.1",

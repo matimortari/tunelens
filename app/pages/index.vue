@@ -75,7 +75,7 @@
         TuneLens
       </h1>
       <p class="text-muted-foreground">
-        Browse your Spotify playlists and export any tracklist as plain text.
+        Search, edit, and reorder your Spotify playlists, revisit your listening, and create covers from album artwork.
       </p>
     </div>
 
@@ -155,8 +155,8 @@ watch(loggedIn, async (isLoggedIn) => {
 }, { immediate: true })
 
 useHead({
-  title: "Playlists",
+  title: "Organize Your Spotify Playlists",
   link: [{ rel: "canonical", href: baseURL }],
-  meta: [{ name: "description", content: "Browse your Spotify playlists and export any tracklist as plain text." }],
+  meta: [{ name: "description", content: "TuneLens is a Spotify playlist organizer that helps you search, edit, and reorder your playlists, revisit your listening, and create covers." }],
 })
 </script>

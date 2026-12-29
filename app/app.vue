@@ -18,10 +18,11 @@ useHead({
   link: [{ rel: "icon", href: "/favicon.svg" }],
   titleTemplate: "%s – TuneLens",
   meta: [
-    { name: "description", content: "Browse your Spotify playlists and export any tracklist as plain text." },
+    { name: "description", content: "Search, edit, and reorder your Spotify playlists, all in one place." },
     { name: "viewport", content: "width=device-width, initial-scale=1" },
     { property: "og:type", content: "website" },
     { property: "og:image", content: `${baseURL}/og-image.png` },
+    { name: "google-site-verification", content: "ek-IcOQaYofyH-JDVxvCdqxC-Ys0QpMOpKy9FGe3XnQ" },
   ],
 })
 </script>
